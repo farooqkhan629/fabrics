@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GulJee Fabric</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top banner (messages rotate automatically) -->
+  <div class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <p class="topbar__msg is-active">Premium Men's Kameez Shalwar Fabric</p>
+      <p class="topbar__msg">Free Delivery on Orders Above Rs. 5,000</p>
+      <p class="topbar__msg">Cash on Delivery Available Nationwide</p>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header__inner">
+
+      <!-- left: hamburger + links -->
+      <div class="header__left">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" aria-label="Main navigation">
+          <ul class="nav__list">
+            <li><a href="index.html" class="nav__link">Home</a></li>
+            <li><a href="shop.html" class="nav__link">Shop</a></li>
+            <li><a href="about.html" class="nav__link">About</a></li>
+            <li><a href="contact.html" class="nav__link">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- center: logo -->
+      <a href="index.html" class="header__logo" aria-label="GulJee Fabric - Home">
+        <img src="assets/images/logo.jpeg" alt="GulJee Fabric">
+      </a>
+
+      <!-- right: icons -->
+      <div class="header__actions">
+        <button class="icon-btn" id="searchBtn" type="button" aria-label="Search" aria-expanded="false" aria-controls="searchPanel">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Search panel -->
+    <div class="search" id="searchPanel" hidden>
+      <form class="search__form" action="shop.html" method="get" role="search">
+        <input type="search" name="q" id="searchInput" placeholder="Search fabric, e.g. Wash &amp; Wear, Cotton..." autocomplete="off" aria-label="Search">
+        <button type="submit" class="search__go">Search</button>
+      </form>
+    </div>
+
+    <!-- Side menu (hamburger opens this on every screen size) -->
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="drawer" id="drawer" aria-label="Menu">
+      <button class="drawer__close" id="drawerClose" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+
+      <img class="drawer__logo" src="logo.png" alt="GulJee Fabric">
+
+      <ul class="drawer__list">
+        <li><a href="index.html" class="drawer__link">Home</a></li>
+        <li><a href="shop.html" class="drawer__link">Shop</a></li>
+        <li><a href="about.html" class="drawer__link">About</a></li>
+        <li><a href="contact.html" class="drawer__link">Contact</a></li>
+      </ul>
+
+      <div class="drawer__foot">
+        <a href="shop.html" class="btn-gold">Shop Now</a>
+        <p>Premium Men's Kameez Shalwar Fabric</p>
+      </div>
+    </aside>
+  </header>
+
+    <!-- ===== HERO ===== -->
+  <section class="hero" id="hero" aria-label="Welcome">
+    <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="hero.jpg" aria-hidden="true">
+      <source src="assets/videos/2.mp4" type="video/mp4">
+    </video>
+    <div class="hero__shade"></div>
+
+    <div class="hero__content">
+      <h1 class="hero__title">Wear Tradition.<br>Own Elegance.</h1>
+      <p class="hero__text">Premium fabric, made for men of taste.</p>
+      <a href="shop.html" class="hero__btn">Shop Now</a>
+    </div>
+  </section>
+
+    <!-- ===== COLLECTION (one row of cards) ===== -->
+  <section class="fc" id="collection" aria-label="Fabric collection">
+    <div class="fc__head">
+      <div>
+        <p class="fc__eyebrow">Shop by colour</p>
+        <h2 class="fc__title">The Fabric Collection</h2>
+      </div>
+      <div class="fc__arrows">
+        <button class="fc__arrow" id="fcPrev" type="button" aria-label="Previous">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="fc__arrow" id="fcNext" type="button" aria-label="Next">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="fc__track" id="fcTrack"></div>
+  </section>
+
+    <!-- ===== SUMMER SECTION (text + auto-changing images) ===== -->
+  <section class="sm" id="summer" aria-label="Summer collection">
+    <div class="sm__text">
+      <p class="sm__eyebrow">New Season Collection</p>
+      <h2 class="sm__title">Summer <em>'26 &ndash; 27</em></h2>
+      <p class="sm__desc">Light, breathable and beautifully finished. Our new season fabrics are chosen to keep you cool, sharp and comfortable all summer long.</p>
+
+      <ul class="sm__points">
+        <li>Breathable</li>
+        <li>Easy care</li>
+        <li>Premium finish</li>
+      </ul>
+
+      <a href="shop.html" class="sm__cta"><span>View All</span><i aria-hidden="true"></i></a>
+
+      <div class="sm__ctrl">
+        <button class="sm__arrow" id="smPrev" type="button" aria-label="Previous">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="sm__arrow" id="smNext" type="button" aria-label="Next">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="sm__count"><b id="smNum">01</b><span>/ 05</span></div>
+        <div class="sm__bar"><i id="smBar"></i></div>
+      </div>
+    </div>
+
+    <div class="sm__viewport" id="smViewport">
+      <div class="sm__track" id="smTrack"></div>
+    </div>
+  </section>
+
+    <!-- ===== BANNER (full-width image) ===== -->
+  <section class="banner" id="banner" aria-label="The Art of Fabric">
+    <a href="shop.html" class="banner__link" aria-label="Shop now">
+      <img class="banner__img" src="assets/images/1.jpg-r1.avif" alt="The Art of Fabric" onerror="this.style.display='none'">
+    </a>
+  </section>
+
+    <!-- ===== LOOKBOOK ===== -->
+  <section class="look" id="lookbook" aria-label="Lookbook">
+
+    <div class="look__marquee" aria-hidden="true">
+      <div class="look__marquee-track">
+        <span>GulJee Fabric</span><i></i><span>The Lookbook</span><i></i>
+        <span>GulJee Fabric</span><i></i><span>The Lookbook</span><i></i>
+        <span>GulJee Fabric</span><i></i><span>The Lookbook</span><i></i>
+        <span>GulJee Fabric</span><i></i><span>The Lookbook</span><i></i>
+      </div>
+    </div>
+
+    <div class="look__head">
+      <p class="look__eyebrow">Season Edit</p>
+      <h2 class="look__title">The <em>Lookbook</em></h2>
+      <p class="look__sub">Fabric is only the beginning. See how it is worn.</p>
+    </div>
+
+    <div class="look__grid">
+
+      <figure class="look__item look__item--1" style="--d:0ms" data-file="images/look-1.jpg">
+        <div class="look__frame"><img src="assets/images/l1.jpg" alt="Look 01" loading="lazy" onerror="this.style.display='none'"></div>
+        <figcaption><span>01</span>Look One</figcaption>
+      </figure>
+
+      <figure class="look__item look__item--2" style="--d:120ms" data-file="images/look-2.jpg">
+        <div class="look__frame"><img src="assets/images/l2.jpg" alt="Look 02" loading="lazy" onerror="this.style.display='none'"></div>
+        <figcaption><span>02</span>Look Two</figcaption>
+      </figure>
+
+      <figure class="look__item look__item--3" style="--d:240ms" data-file="images/look-3.jpg">
+        <div class="look__frame"><img src="assets/images/l3.jpg" alt="Look 03" loading="lazy" onerror="this.style.display='none'"></div>
+        <figcaption><span>03</span>Look Three</figcaption>
+      </figure>
+
+      <figure class="look__item look__item--4" style="--d:0ms" data-file="images/look-4.jpg">
+        <div class="look__frame"><img src="assets/images/l4.jpg" alt="Look 04" loading="lazy" onerror="this.style.display='none'"></div>
+        <figcaption><span>04</span>Look Four</figcaption>
+      </figure>
+
+      <figure class="look__item look__item--5" style="--d:120ms" data-file="images/look-5.jpg">
+        <div class="look__frame"><img src="assets/images/l5.jpg" alt="Look 05" loading="lazy" onerror="this.style.display='none'"></div>
+        <figcaption><span>05</span>Look Five</figcaption>
+      </figure>
+
+      <figure class="look__item look__item--6" style="--d:240ms" data-file="images/look-6.jpg">
+        <div class="look__frame"><img src="assets/images/l6.jpg" alt="Look 06" loading="lazy" onerror="this.style.display='none'"></div>
+        <figcaption><span>06</span>Wash & Wear</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+    <!-- ===== WHY GULJEE ===== -->
+  <section class="why" id="why" aria-label="Why GulJee">
+    <div class="why__inner">
+      <header class="why__head">
+        <p class="why__eyebrow">Why GulJee</p>
+        <h2 class="why__title">Made with care,<br>chosen with confidence</h2>
+      </header>
+      <ul class="why__list">
+        <li class="why__item">
+          <span class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>
+          <h3>Premium Quality</h3>
+          <p>Carefully selected fabric, soft to wear and made to last.</p>
+        </li>
+        <li class="why__item">
+          <span class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span>
+          <h3>Nationwide Delivery</h3>
+          <p>Your fabric, delivered safely to your door anywhere in Pakistan.</p>
+        </li>
+        <li class="why__item">
+          <span class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v.01M18 15v.01"/></svg></span>
+          <h3>Cash on Delivery</h3>
+          <p>Receive your order first, pay when it reaches you.</p>
+        </li>
+        <li class="why__item">
+          <span class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></span>
+          <h3>Easy Exchange</h3>
+          <p>Not the right shade? Talk to us and we will make it right.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

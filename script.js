@@ -123,12 +123,12 @@
     ["Blue",   "blue",   [["Sky", "#9cc3e6"],      ["Royal", "#2f5fb3"],     ["Midnight", "#14264d"]],   1, [null, null, "assets/images/f3.png"]],
     ["Green",  "green",  [["Mint", "#a8d5b5"],     ["Emerald", "#2e8b57"],   ["Forest", "#12432b"]],      2, [null, null, "assets/images/f4.png"]],
     ["Red",    "red",    [["Coral", "#e8837a"],    ["Crimson", "#c4262e"],   ["Maroon", "#6e1218"]],      2, [null, null, "assets/images/f5.png"]],
-    ["White",  "white",  [["Snow", "#fbfbf8"],     ["Pearl", "#efece4"],     ["Ivory", "#e0d9c6"]],       1],
-    ["Navy",   "navy",   [["Denim", "#6d86b3"],    ["Navy", "#1f2f5c"],      ["Ink", "#0b1230"]],         1],
-    ["Olive",  "olive",  [["Sage", "#b5bd8f"],     ["Olive", "#7a7f3b"],     ["Moss", "#444a1f"]],        1],
-    ["Teal",   "teal",   [["Aqua", "#9ad6d3"],     ["Teal", "#1f8a8a"],      ["Petrol", "#0e4a52"]],      1],
-    ["Pink",   "pink",   [["Blush", "#f0c4cf"],    ["Rose", "#d4708a"],      ["Berry", "#8e2f55"]],       1],
-    ["Purple", "purple", [["Lilac", "#c6b3e0"],    ["Plum", "#7b4b94"],      ["Aubergine", "#3f1f52"]],   1],
+    ["White",  "white",  [["Snow", "#fbfbf8"],     ["Pearl", "#efece4"],     ["Ivory", "#e0d9c6"]],       1, [null, null, "assets/images/white.png"]], 
+    ["Navy",   "navy",   [["Denim", "#6d86b3"],    ["Navy", "#1f2f5c"],      ["Ink", "#0b1230"]],         1, [null, null, "assets/images/navy.png"]],
+    ["Olive",  "olive",  [["Sage", "#b5bd8f"],     ["Olive", "#7a7f3b"],     ["Moss", "#444a1f"]],        1, [null, null, "assets/images/olive.png"]],
+    ["Teal",   "teal",   [["Aqua", "#9ad6d3"],     ["Teal", "#1f8a8a"],      ["Petrol", "#0e4a52"]],      1, [null, null, "assets/images/teal.png"]],
+    ["Pink",   "pink",   [["Blush", "#f0c4cf"],    ["Rose", "#d4708a"],      ["Berry", "#8e2f55"]],       1, [null, null, "assets/images/white.png"]],
+    ["Purple", "purple", [["Lilac", "#c6b3e0"],    ["Plum", "#7b4b94"],      ["Aubergine", "#3f1f52"]],   1, [null, null, "assets/images/white.png"]],
     ["Orange", "orange", [["Peach", "#f4bf93"],    ["Rust", "#c8661f"],      ["Burnt", "#7a3410"]],       1],
     ["Yellow", "yellow", [["Lemon", "#f2dc7c"],    ["Mustard", "#d3a21f"],   ["Ochre", "#8f6a10"]],       1],
     ["Brown",  "brown",  [["Sand", "#cdb08a"],     ["Coffee", "#7b5237"],    ["Espresso", "#3d2517"]],    1],
@@ -284,11 +284,11 @@
 
   /* title, link word, photo file (put the photos in the images folder) */
   var ITEMS = [
-    ["Wash & Wear", "wash-wear", "images/summer-1.jpg"],
-    ["Cotton",      "cotton",    "images/summer-2.jpg"],
-    ["Boski",       "boski",     "images/summer-3.jpg"],
-    ["Karandi",     "karandi",   "images/summer-4.jpg"],
-    ["Premium Blend", "blend",   "images/summer-5.jpg"]
+    ["Wash & Wear", "wash-wear", "assets/images/1st.jpg"],
+    ["Cotton",      "cotton",    "assets/images/2nd.jpg"],
+    ["Boski",       "boski",     "assets/images/3rd.jpg"],
+    ["Karandi",     "karandi",   "assets/images/4th.jpg"],
+    ["Premium Blend", "blend",   "assets/images/5th.jpg"]
   ];
   var N = ITEMS.length;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -422,147 +422,60 @@
 })();
 
 
+
 /* ==========================================================================
-   LOOKBOOK - scroll animation, parallax and full screen viewer
-   (paste at the VERY END of script.js)
+   LOOKBOOK (new) - open a panel on hover / tap, fade-in on scroll
    ========================================================================== */
 (function () {
   "use strict";
 
-  var section = document.getElementById("lookbook");
-  if (!section) return;
+  var section = document.getElementById("styles");
+  var row = document.getElementById("lkRow");
+  if (!section || !row) return;
 
-  var items = [].slice.call(section.querySelectorAll(".look__item"));
-  var head = section.querySelector(".look__head");
+  var panels = [].slice.call(row.querySelectorAll(".lk__panel"));
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* show the file name inside the empty box while a photo is missing */
-  items.forEach(function (it) {
-    it.querySelector(".look__frame").setAttribute("data-file", it.getAttribute("data-file") || "");
+  function open(p) {
+    panels.forEach(function (x) { x.classList.toggle("is-active", x === p); });
+  }
+
+  /* while a panel is sliding open, panels move under the mouse - so hover is paused for a moment
+     and then the panel that is really under the mouse is opened */
+  var locked = false, mx = -1, my = -1;
+
+  function hoverOpen(p) {
+    if (locked || p.classList.contains("is-active")) return;
+    open(p);
+    locked = true;
+    setTimeout(function () {
+      locked = false;
+      if (mx < 0) return;
+      var el = document.elementFromPoint(mx, my);
+      var q = el && el.closest ? el.closest(".lk__panel") : null;
+      if (q) hoverOpen(q);
+    }, 850);
+  }
+
+  row.addEventListener("mousemove", function (e) { mx = e.clientX; my = e.clientY; });
+  row.addEventListener("mouseleave", function () { mx = -1; my = -1; });
+
+  panels.forEach(function (p) {
+    p.addEventListener("click", function () { open(p); });
+    p.addEventListener("focus", function () { open(p); });
+    if (canHover) p.addEventListener("mouseenter", function () { hoverOpen(p); });
   });
 
-  /* ---------- reveal when scrolled into view ---------- */
+  /* fade-in when scrolled into view */
   if ("IntersectionObserver" in window && !reduce) {
     section.classList.add("is-ready");
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add("is-in");
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
-    items.forEach(function (it) { io.observe(it); });
-    if (head) io.observe(head);
+      if (entries[0].isIntersecting) { section.classList.add("is-in"); io.disconnect(); }
+    }, { threshold: 0.15 });
+    io.observe(section);
   }
-
-  /* ---------- soft parallax (photo moves slowly inside its frame) ---------- */
-  var imgs = items.map(function (it) { return it.querySelector("img"); });
-  var ticking = false;
-
-  function parallax() {
-    ticking = false;
-    var vh = window.innerHeight;
-    items.forEach(function (it, i) {
-      var img = imgs[i];
-      if (!img || img.style.display === "none") return;
-      var r = it.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      var p = (r.top + r.height / 2 - vh / 2) / vh;        /* -1 .. 1 around the middle of the screen */
-      var max = r.height * 0.06;
-      var y = Math.max(-1, Math.min(1, p)) * -max;
-      img.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
-    });
-  }
-
-  function onScroll() {
-    if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
-  }
-
-  if (!reduce) {
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    parallax();
-  }
-
-  /* ---------- full screen viewer ---------- */
-  var box = document.createElement("div");
-  box.className = "lb";
-  box.setAttribute("role", "dialog");
-  box.setAttribute("aria-modal", "true");
-  box.setAttribute("aria-label", "Lookbook photo");
-  box.innerHTML =
-    '<button class="lb__btn lb__close" type="button" aria-label="Close">' +
-      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
-    '<button class="lb__btn lb__prev" type="button" aria-label="Previous">' +
-      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>' +
-    '<button class="lb__btn lb__next" type="button" aria-label="Next">' +
-      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>' +
-    '<figure class="lb__fig"><img class="lb__img" alt=""><figcaption class="lb__cap"></figcaption></figure>';
-  document.body.appendChild(box);
-
-  var lbImg = box.querySelector(".lb__img");
-  var lbCap = box.querySelector(".lb__cap");
-  var current = 0;
-
-  /* only photos that really exist can be opened */
-  function available() {
-    return items.filter(function (it) {
-      var img = it.querySelector("img");
-      return img && img.style.display !== "none" && img.complete && img.naturalWidth > 0;
-    });
-  }
-
-  function show(list, i) {
-    current = (i + list.length) % list.length;
-    var it = list[current];
-    var img = it.querySelector("img");
-    var cap = it.querySelector("figcaption");
-    lbImg.src = img.currentSrc || img.src;
-    lbImg.alt = img.alt;
-    lbCap.innerHTML = cap ? cap.innerHTML : "";
-    box._list = list;
-  }
-
-  function open(item) {
-    var list = available();
-    var i = list.indexOf(item);
-    if (i < 0) return;
-    show(list, i);
-    box.classList.add("is-open");
-    document.body.classList.add("lb-open");
-  }
-
-  function close() {
-    box.classList.remove("is-open");
-    document.body.classList.remove("lb-open");
-  }
-
-  items.forEach(function (it) {
-    it.addEventListener("click", function () { open(it); });
-  });
-
-  box.querySelector(".lb__close").addEventListener("click", close);
-  box.querySelector(".lb__prev").addEventListener("click", function (e) { e.stopPropagation(); show(box._list, current - 1); });
-  box.querySelector(".lb__next").addEventListener("click", function (e) { e.stopPropagation(); show(box._list, current + 1); });
-  box.addEventListener("click", function (e) { if (e.target === box) close(); });
-
-  document.addEventListener("keydown", function (e) {
-    if (!box.classList.contains("is-open")) return;
-    if (e.key === "Escape") close();
-    if (e.key === "ArrowRight") show(box._list, current + 1);
-    if (e.key === "ArrowLeft") show(box._list, current - 1);
-  });
-
-  /* swipe inside the viewer */
-  var sx = 0;
-  box.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
-  box.addEventListener("touchend", function (e) {
-    var dx = e.changedTouches[0].clientX - sx;
-    if (Math.abs(dx) > 50) show(box._list, current + (dx < 0 ? 1 : -1));
-  }, { passive: true });
 })();
-
 
 
 /* ==========================================================================
@@ -583,4 +496,134 @@
     });
   }, { threshold: 0.2 });
   items.forEach(function (el) { io.observe(el); });
+})();
+
+
+/* ==========================================================================
+   DUO - fade-in on scroll
+   ========================================================================== */
+(function () {
+  "use strict";
+  var section = document.getElementById("duo");
+  if (!section) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("IntersectionObserver" in window) || reduce) return;
+
+  section.classList.add("is-ready");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.15 });
+  section.querySelectorAll(".duo__text, .duo__fig").forEach(function (el) { io.observe(el); });
+})();
+
+
+
+/* ==========================================================================
+   CUSTOMER REVIEWS + NEWSLETTER
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* >>> Write your WhatsApp number here: country code + number, no + and no spaces (e.g. 923001234567) */
+  var WHATSAPP = "923000000000";
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canReveal = "IntersectionObserver" in window && !reduce;
+
+  /* ---------- fade-in on scroll ---------- */
+  function reveal(section, targets) {
+    if (!section || !canReveal) return;
+    section.classList.add("is-ready");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    section.querySelectorAll(targets).forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- reviews slider ---------- */
+  var rev = document.getElementById("reviews");
+  var track = document.getElementById("revTrack");
+  if (rev && track) {
+    reveal(rev, ".rev__head, .rev__track");
+
+    var prev = document.getElementById("revPrev");
+    var next = document.getElementById("revNext");
+
+    var step = function () {
+      var card = track.querySelector(".rev__card");
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 20;
+      return card ? card.getBoundingClientRect().width + gap : 320;
+    };
+    var update = function () {
+      if (!prev || !next) return;
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+    };
+
+    if (prev) prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+    if (next) next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+
+    /* mouse drag (desktop) */
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    track.addEventListener("mousedown", function (e) {
+      down = true; moved = false; startX = e.pageX; startLeft = track.scrollLeft;
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!down) return;
+      var dx = e.pageX - startX;
+      if (Math.abs(dx) > 5) { moved = true; track.classList.add("is-dragging"); }
+      if (moved) track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener("mouseup", function () {
+      if (!down) return;
+      down = false;
+      track.classList.remove("is-dragging");
+    });
+  }
+
+  /* ---------- newsletter ---------- */
+  var nl = document.getElementById("newsletter");
+  if (nl) {
+    reveal(nl, ".nl__inner");
+
+    var form = document.getElementById("nlForm");
+    var email = document.getElementById("nlEmail");
+    var msg = document.getElementById("nlMsg");
+
+    if (form && email && msg) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = email.value.trim();
+        var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+        if (!ok) {
+          msg.textContent = "Please enter a valid email address.";
+          msg.classList.add("is-error");
+          email.focus();
+          return;
+        }
+        msg.classList.remove("is-error");
+        msg.textContent = "Thank you! Opening WhatsApp to confirm...";
+        var text = "Hello GulJee Fabric, please keep me updated about new arrivals and offers. My email: " + v;
+        window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+        form.reset();
+      });
+    }
+  }
+})();
+
+
+/* ==========================================================================
+   FOOTER - current year
+   ========================================================================== */
+(function () {
+  "use strict";
+  var year = document.getElementById("ftYear");
+  if (year) year.textContent = new Date().getFullYear();
 })();

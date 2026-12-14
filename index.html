@@ -163,56 +163,52 @@
     </a>
   </section>
 
-    <!-- ===== LOOKBOOK ===== -->
-  <section class="look" id="lookbook" aria-label="Lookbook">
+      <!-- ===== LOOKBOOK ===== -->
+  <section class="lk" id="styles" aria-label="Lookbook">
+    <div class="lk__inner">
 
-    <div class="look__marquee" aria-hidden="true">
-      <div class="look__marquee-track">
-        <span>GulJee Fabric</span><i></i><span>The Lookbook</span><i></i>
-        <span>GulJee Fabric</span><i></i><span>The Lookbook</span><i></i>
-        <span>GulJee Fabric</span><i></i><span>The Lookbook</span><i></i>
-        <span>GulJee Fabric</span><i></i><span>The Lookbook</span><i></i>
+      <header class="lk__head">
+        <div>
+          <p class="lk__eyebrow">Lookbook</p>
+          <h2 class="lk__title">Styled with GulJee</h2>
+        </div>
+        <a class="lk__link" href="shop.html">Shop the fabrics</a>
+      </header>
+
+      <!-- Hover (or tap) a photo to open it. Photos: images/look-1.jpg ... look-6.jpg -->
+      <div class="lk__row" id="lkRow">
+
+        <figure class="lk__panel is-active" tabindex="0" data-file="images/look-1.jpg">
+          <img src="assets/images/l1.jpg" alt="Look 01" loading="lazy" onerror="this.style.display='none'">
+          <figcaption><span>01</span><b>Look One</b></figcaption>
+        </figure>
+
+        <figure class="lk__panel" tabindex="0" data-file="images/look-2.jpg">
+          <img src="assets/images/l2.jpg" alt="Look 02" loading="lazy" onerror="this.style.display='none'">
+          <figcaption><span>02</span><b>Look Two</b></figcaption>
+        </figure>
+
+        <figure class="lk__panel" tabindex="0" data-file="images/look-3.jpg">
+          <img src="assets/images/l3.jpg" alt="Look 03" loading="lazy" onerror="this.style.display='none'">
+          <figcaption><span>03</span><b>Look Three</b></figcaption>
+        </figure>
+
+        <figure class="lk__panel" tabindex="0" data-file="images/look-4.jpg">
+          <img src="assets/images/l4.jpg" alt="Look 04" loading="lazy" onerror="this.style.display='none'">
+          <figcaption><span>04</span><b>Look Four</b></figcaption>
+        </figure>
+
+        <figure class="lk__panel" tabindex="0" data-file="images/look-5.jpg">
+          <img src="assets/images/l5.jpg" alt="Look 05" loading="lazy" onerror="this.style.display='none'">
+          <figcaption><span>05</span><b>Look Five</b></figcaption>
+        </figure>
+
+        <figure class="lk__panel" tabindex="0" data-file="images/look-6.jpg">
+          <img src="assets/images/l6.jpg" alt="Look 06" loading="lazy" onerror="this.style.display='none'">
+          <figcaption><span>06</span><b>Look Six</b></figcaption>
+        </figure>
+
       </div>
-    </div>
-
-    <div class="look__head">
-      <p class="look__eyebrow">Season Edit</p>
-      <h2 class="look__title">The <em>Lookbook</em></h2>
-      <p class="look__sub">Fabric is only the beginning. See how it is worn.</p>
-    </div>
-
-    <div class="look__grid">
-
-      <figure class="look__item look__item--1" style="--d:0ms" data-file="images/look-1.jpg">
-        <div class="look__frame"><img src="assets/images/l1.jpg" alt="Look 01" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span>01</span>Look One</figcaption>
-      </figure>
-
-      <figure class="look__item look__item--2" style="--d:120ms" data-file="images/look-2.jpg">
-        <div class="look__frame"><img src="assets/images/l2.jpg" alt="Look 02" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span>02</span>Look Two</figcaption>
-      </figure>
-
-      <figure class="look__item look__item--3" style="--d:240ms" data-file="images/look-3.jpg">
-        <div class="look__frame"><img src="assets/images/l3.jpg" alt="Look 03" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span>03</span>Look Three</figcaption>
-      </figure>
-
-      <figure class="look__item look__item--4" style="--d:0ms" data-file="images/look-4.jpg">
-        <div class="look__frame"><img src="assets/images/l4.jpg" alt="Look 04" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span>04</span>Look Four</figcaption>
-      </figure>
-
-      <figure class="look__item look__item--5" style="--d:120ms" data-file="images/look-5.jpg">
-        <div class="look__frame"><img src="assets/images/l5.jpg" alt="Look 05" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span>05</span>Look Five</figcaption>
-      </figure>
-
-      <figure class="look__item look__item--6" style="--d:240ms" data-file="images/look-6.jpg">
-        <div class="look__frame"><img src="assets/images/l6.jpg" alt="Look 06" loading="lazy" onerror="this.style.display='none'"></div>
-        <figcaption><span>06</span>Wash & Wear</figcaption>
-      </figure>
-
     </div>
   </section>
 
@@ -248,6 +244,164 @@
     </div>
   </section>
 
+    <!-- ===== BANNER 2 ===== -->
+  <section class="banner2" id="banner2" aria-label="Winter Collection">
+    <a href="shop.html" class="banner2__link" aria-label="Shop the winter collection">
+      <img class="banner2__img" src="assets/images/trio.png" alt="Winter Collection" onerror="this.style.display='none'">
+    </a>
+  </section>
+
+    <!-- ===== DUO (text + 2 images) ===== -->
+  <section class="duo" id="duo" aria-label="The GulJee Box">
+    <div class="duo__inner">
+      <div class="duo__left">
+        <figure class="duo__fig duo__fig--wide" data-file="images/duo-box.png">
+          <img src="assets/images/box.png" alt="GulJee Fabric gift box" onerror="this.style.display='none'">
+        </figure>
+        <div class="duo__text">
+          <p class="duo__eyebrow">The GulJee Collection</p>
+          <h2 class="duo__title">Fabric, presented<br>the way it deserves</h2>
+          <p class="duo__lead">Premium suiting fabric in colours chosen with care, from deep black and midnight blue to rich maroon.</p>
+          <a href="shop.html" class="duo__btn">Explore Collection</a>
+        </div>
+      </div>
+      <figure class="duo__fig duo__fig--tall" data-file="images/duo-fabric.png">
+        <img src="assets/images/RBB.png" alt="GulJee Fabric - the art of fine tailoring" onerror="this.style.display='none'">
+      </figure>
+    </div>
+  </section>
+
+    <!-- ===== CUSTOMER REVIEWS ===== -->
+  <section class="rev" id="reviews" aria-label="Customer reviews">
+    <div class="rev__inner">
+      <header class="rev__head">
+        <div>
+          <p class="rev__eyebrow">Customer Reviews</p>
+          <h2 class="rev__title">Words from our<br>happy customers</h2>
+        </div>
+        <div class="rev__arrows">
+          <button type="button" class="rev__arrow" id="revPrev" aria-label="Previous reviews">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="rev__arrow" id="revNext" aria-label="Next reviews">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Replace the text, name and city of each card with your real customer reviews -->
+      <div class="rev__track" id="revTrack">
+        <article class="rev__card">
+          <div class="rev__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rev__text">Write your customer's real review here. Copy it exactly as the customer sent it.</p>
+          <div class="rev__who"><strong>Customer Name</strong><span>City</span></div>
+        </article>
+        <article class="rev__card">
+          <div class="rev__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rev__text">Write your customer's real review here. Copy it exactly as the customer sent it.</p>
+          <div class="rev__who"><strong>Customer Name</strong><span>City</span></div>
+        </article>
+        <article class="rev__card">
+          <div class="rev__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rev__text">Write your customer's real review here. Copy it exactly as the customer sent it.</p>
+          <div class="rev__who"><strong>Customer Name</strong><span>City</span></div>
+        </article>
+        <article class="rev__card">
+          <div class="rev__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rev__text">Write your customer's real review here. Copy it exactly as the customer sent it.</p>
+          <div class="rev__who"><strong>Customer Name</strong><span>City</span></div>
+        </article>
+        <article class="rev__card">
+          <div class="rev__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rev__text">Write your customer's real review here. Copy it exactly as the customer sent it.</p>
+          <div class="rev__who"><strong>Customer Name</strong><span>City</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="nl" id="newsletter" aria-label="Stay in touch">
+    <div class="nl__inner">
+      <p class="nl__eyebrow">Stay in Touch</p>
+      <h2 class="nl__title">Be the first to see<br>new colours &amp; offers</h2>
+      <p class="nl__lead">Leave your email and we will message you on WhatsApp with new arrivals and special offers.</p>
+      <form class="nl__form" id="nlForm" novalidate>
+        <input class="nl__input" id="nlEmail" type="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+        <button class="nl__btn" type="submit">Notify Me</button>
+      </form>
+      <p class="nl__msg" id="nlMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
   <script src="script.js"></script>
 </body>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="ft" id="footer">
+
+    <a href="index.html" class="ft__badge" aria-label="GulJee Fabric - Home">
+      <img src="assets/images/logo.jpeg" alt="GulJee Fabric">
+    </a>
+
+    <div class="ft__inner">
+
+      <nav class="ft__nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="ft__cols">
+        <div class="ft__col">
+          <h3 class="ft__h">Contact</h3>
+          <!-- Replace with your real details -->
+          <a href="tel:+920000000000">+92 000 0000000</a>
+          <a href="mailto:info@example.com">info@example.com</a>
+          <p>Your shop address,<br>City, Pakistan</p>
+        </div>
+
+        <div class="ft__col">
+          <h3 class="ft__h">Shop</h3>
+          <a href="shop.html">All Fabrics</a>
+          <a href="shop.html?color=black">Black</a>
+          <a href="shop.html?color=blue">Blue</a>
+          <a href="shop.html?color=grey">Grey</a>
+        </div>
+
+        <div class="ft__col">
+          <h3 class="ft__h">Information</h3>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="shop.html">Browse Collections</a>
+        </div>
+      </div>
+
+      <div class="ft__connect">
+        <p class="ft__script">Let&rsquo;s connect</p>
+
+        <!-- Replace each link with your own page -->
+        <ul class="ft__social" aria-label="Follow GulJee Fabric">
+          <li><a class="is-ig" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="4.5"/><circle cx="12" cy="12" r="3.3"/><path d="M16.6 7.4v.01"/></svg></a></li>
+          <li><a class="is-fb" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13.6 21v-7.6h2.5l.4-3h-2.9V8.5c0-.9.3-1.4 1.5-1.4h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8.2v3h2.5V21z"/></svg></a></li>
+          <li><a class="is-pin" href="https://www.pinterest.com/" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.2 4C8.3 4 6.2 6.6 6.2 9.4c0 1.3.7 3 1.8 3.5.2.1.3 0 .3-.2l.3-1.1c0-.1 0-.2-.1-.3-.4-.5-.7-1.3-.7-2.1 0-2 1.5-3.9 4.1-3.9 2.2 0 3.8 1.5 3.8 3.7 0 2.5-1.2 4.2-2.9 4.2-.9 0-1.6-.8-1.4-1.7.3-1.1.8-2.3.8-3.1 0-.7-.4-1.3-1.2-1.3-.9 0-1.7.9-1.7 2.2 0 .8.3 1.4.3 1.4l-1.1 4.6c-.3 1.4 0 3.1 0 3.3 0 .1.1.1.2 0 .1-.1 1.3-1.6 1.7-3.1l.7-2.7c.3.6 1.3 1.2 2.3 1.2 3 0 5-2.7 5-6.3C18.6 6.4 16.2 4 12.2 4z"/></svg></a></li>
+          <li><a class="is-tt" href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-0.9 0.6)" stroke="#25f4ee"><path d="M13.6 5v9.4a3 3 0 1 1-3-3"/><path d="M13.6 5c.3 2 1.6 3.3 3.8 3.6"/></g><g transform="translate(0.9 -0.4)" stroke="#fe2c55"><path d="M13.6 5v9.4a3 3 0 1 1-3-3"/><path d="M13.6 5c.3 2 1.6 3.3 3.8 3.6"/></g><g stroke="#fff"><path d="M13.6 5v9.4a3 3 0 1 1-3-3"/><path d="M13.6 5c.3 2 1.6 3.3 3.8 3.6"/></g></svg></a></li>
+          <li><a class="is-yt" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.8 8.8v6.4l5.6-3.2z"/></svg></a></li>
+          <li><a class="is-wa" href="https://wa.me/923000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 19.4l1-3.6A7.7 7.7 0 1 1 8.4 18.4z"/><path d="M9.4 8.9c-.2 2.3 2.9 5.4 5.3 5.3l.9-1.2-1.8-1-.8.6c-.7-.3-1.4-1.1-1.7-1.8l.7-.7-.9-1.8z" fill="#fff" stroke="none"/></svg></a></li>
+        </ul>
+
+        <span class="ft__sep" aria-hidden="true"></span>
+
+        <a class="ft__chat" href="https://wa.me/923000000000" target="_blank" rel="noopener">Questions? Message us on WhatsApp</a>
+      </div>
+
+      <p class="ft__copy">&copy; <span id="ftYear">2026</span> GulJee Fabric. All rights reserved.</p>
+    </div>
+
+    <!-- thin photo strip at the very bottom: change the file name to use another picture -->
+    <div class="ft__strip" aria-hidden="true">
+      <img src="images/duo-fabric.png" alt="" onerror="this.style.display='none'">
+    </div>
+  </footer>
 </html>
